@@ -1,0 +1,352 @@
+// 全局样式入口
+@import './theme/index.scss';
+
+// 基础样式重置
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  line-height: 1.5;
+}
+
+// 滚动条样式
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-tertiary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+// Element Plus 样式覆盖
+.el-button {
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  
+  &--primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    
+    &:hover {
+      background-color: var(--primary-light);
+      border-color: var(--primary-light);
+    }
+  }
+}
+
+.el-input__wrapper {
+  border-radius: var(--radius-md);
+}
+
+.el-card {
+  border-radius: var(--radius-lg);
+  border: none;
+  box-shadow: var(--shadow-sm);
+  
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.el-table {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  
+  th.el-table__cell {
+    background-color: var(--bg-tertiary);
+    font-weight: 600;
+  }
+}
+
+.el-pagination {
+  justify-content: flex-end;
+  margin-top: var(--space-md);
+}
+
+.el-menu {
+  border-right: none;
+}
+
+.el-dialog {
+  border-radius: var(--radius-lg);
+}
+
+// el-select 样式修复
+.el-select {
+  width: 100%;
+  
+  .el-input {
+    width: 100%;
+  }
+  
+  .el-input__wrapper {
+    border-radius: var(--radius-md);
+    width: 100%;
+  }
+  
+  .el-input__inner {
+    width: 100%;
+  }
+}
+
+.el-select-dropdown {
+  border-radius: var(--radius-md);
+}
+
+// 修复 el-select 选中后显示宽度问题
+.el-select .el-select__selection {
+  width: 100%;
+}
+
+.el-select .el-select__selected-item {
+  max-width: calc(100% - 30px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Element Plus 2.x el-select 样式修复
+.el-select .select-trigger {
+  width: 100%;
+}
+
+.el-select .el-input--suffix {
+  width: 100%;
+}
+
+// 修复搜索表单中的 el-select
+.search-form .el-select {
+  width: 100%;
+  
+  .el-input {
+    width: 100%;
+  }
+}
+
+// 修复 el-form-item 中的 el-select
+.el-form-item__content .el-select {
+  width: 100%;
+}
+
+// 修复 el-select 内部输入框宽度问题
+.el-select .el-input__wrapper {
+  width: 100% !important;
+}
+
+.el-select .el-input {
+  width: 100% !important;
+}
+
+// 修复 el-select 选中项显示
+.el-select .el-select__tags {
+  width: 100%;
+}
+
+.el-select .el-select__input {
+  width: 100% !important;
+}
+
+// 修复搜索表单中的 el-select 宽度
+.search-form .el-form-item .el-select {
+  width: 200px;
+}
+
+// 修复弹窗表单中的 el-select
+.el-dialog .el-form-item .el-select {
+  width: 100%;
+}
+
+// 通用工具类
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-tertiary {
+  color: var(--text-tertiary);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-1 { margin-top: var(--space-sm); }
+.mt-2 { margin-top: var(--space-md); }
+.mt-3 { margin-top: var(--space-lg); }
+.mt-4 { margin-top: var(--space-xl); }
+
+.mb-1 { margin-bottom: var(--space-sm); }
+.mb-2 { margin-bottom: var(--space-md); }
+.mb-3 { margin-bottom: var(--space-lg); }
+.mb-4 { margin-bottom: var(--space-xl); }
+
+.ml-1 { margin-left: var(--space-sm); }
+.ml-2 { margin-left: var(--space-md); }
+.mr-1 { margin-right: var(--space-sm); }
+.mr-2 { margin-right: var(--space-md); }
+
+.p-1 { padding: var(--space-sm); }
+.p-2 { padding: var(--space-md); }
+.p-3 { padding: var(--space-lg); }
+
+// 页面容器
+.page-container {
+  padding: var(--space-lg);
+}
+
+.page-header {
+  margin-bottom: var(--space-lg);
+  
+  .title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  .desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: var(--space-xs);
+  }
+}
+
+// 卡片样式
+.stat-card {
+  background: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: var(--space-md);
+  }
+  
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-xs);
+  }
+  
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  
+  .stat-trend {
+    font-size: 12px;
+    margin-top: var(--space-sm);
+    
+    &.up {
+      color: var(--success-color);
+    }
+    
+    &.down {
+      color: var(--danger-color);
+    }
+  }
+}
+
+// 搜索表单
+.search-form {
+  background: var(--bg-primary);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-lg);
+}
+
+// 表格操作栏
+.table-operations {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+}
+
+// 动画
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-enter-from {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.slide-leave-to {
+  opacity: 0;
+  transform: translateX(20px);
+}
